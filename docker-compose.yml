@@ -1,0 +1,9 @@
+services:
+  cicd-platform:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./cicd_platform.db
+    volumes:
+      - ./data:/app/data

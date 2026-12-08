@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeployOps Platform</title><link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header><div class="brand"><div class="logo">D</div><div><h1>DeployOps</h1><p>CI/CD Deployment Management</p></div></div><span class="environment">LOCAL DEMO</span></header>
+<main>
+<section class="welcome"><div><h2>Deployment control center</h2><p>Manage projects, trigger demo pipelines and review deployment history.</p></div><button id="reload">Refresh dashboard</button></section>
+<section class="metrics">
+<article><span>Projects</span><strong id="projects-count">0</strong></article>
+<article><span>Total deployments</span><strong id="deployments-count">0</strong></article>
+<article><span>Successful</span><strong id="success-count">0</strong></article>
+<article><span>Failed</span><strong id="failed-count">0</strong></article>
+</section>
+<section class="columns">
+<article class="panel"><div class="panel-title"><div><h3>Projects</h3><p>Registered repositories and environments</p></div></div>
+<div id="project-list" class="project-list"><p class="muted">Loading projects…</p></div></article>
+<article class="panel"><h3>Register a project</h3><p>Add a repository to your deployment workspace.</p>
+<form id="project-form" class="form-stack">
+<label>Project name<input name="name" placeholder="e.g. Customer Portal" required minlength="2"></label>
+<label>Repository URL<input name="repository_url" placeholder="https://github.com/org/repo" required></label>
+<div class="two"><label>Default branch<input name="default_branch" value="main"></label><label>Environment<select name="environment"><option>development</option><option>staging</option><option>production</option></select></label></div>
+<label>Description<textarea name="description" placeholder="What does this project do?"></textarea></label>
+<button>Add project</button><p id="project-message" class="message"></p></form></article>
+</section>
+<section class="panel history"><div class="panel-title"><div><h3>Recent deployment activity</h3><p>Pipeline execution records and status</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Run ID</th><th>Project</th><th>Branch</th><th>Environment</th><th>Status</th><th>Logs</th></tr></thead><tbody id="run-rows"><tr><td colspan="6" class="muted">No deployments yet.</td></tr></tbody></table></div></section>
+</main>
+<div id="log-modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3>Deployment logs</h3><button id="close-modal" class="quiet">Close</button></div><pre id="log-content"></pre></div></div>
+<footer>Portfolio demonstration platform · Pipeline execution is simulated; no shell commands or real deployments are run.</footer>
+<script src="/static/app.js"></script>
+</body></html>
